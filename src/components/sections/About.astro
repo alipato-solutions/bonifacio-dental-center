@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import team from '../../assets/images/team/team-with-dr-alfie.jpg';
+import { site } from '../../data/site';
+---
+<section class="about section" id="about" aria-labelledby="about-title">
+  <div class="container about__grid" data-stagger>
+    <figure class="about__photo" data-reveal>
+      <div class="about__frame lift">
+        <div class="about__stack" aria-hidden="true"></div>
+        <div class="about__clip zoom">
+          <Image
+            src={team}
+            alt="Dr. Alfie Bonifacio with the clinic's dental team in pink scrubs, in the treatment room"
+            widths={[480, 640]}
+            sizes="(max-width: 1080px) 100vw, 50vw"
+            format="webp"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <figcaption>Dr. Alfie Bonifacio and the BDC team in Balibago, Angeles City</figcaption>
+    </figure>
+
+    <div class="about__text" data-reveal="fade" data-stagger>
+      <h2 id="about-title" data-reveal>Experience and expertise since {site.since}</h2>
+      <blockquote data-reveal>
+        <p>“{site.tagline}”</p>
+      </blockquote>
+      <!-- the one smile motif on the page: the arrow-smile from the clinic's "Amazing Smiles" cover -->
+      <svg class="smile" viewBox="0 0 220 44" aria-hidden="true" data-reveal="fade">
+        <path d="M6 10 C 60 44, 150 44, 206 12" />
+        <path d="M190 8 L208 11 L200 27" />
+      </svg>
+      <p data-reveal>
+        For more than {new Date().getFullYear() - site.since} years, Dr. Alfie and Dr. Michelle Bonifacio have given
+        families in Angeles City and Pampanga those amazing smiles. We pioneered the one-stop dental clinic here: check-ups,
+        surgery, braces and implants in one place, with crowns, bridges and dentures made in our own dental laboratory for
+        faster delivery.
+      </p>
+      <p data-reveal>
+        We are just 15 minutes from Clark International Airport and close to SM City Clark, so patients from abroad often
+        plan their treatment around a holiday. Ask us and we'll help with hotel and transfer arrangements.
+      </p>
+      <div class="about__actions" data-reveal>
+        <Button variant="call" href="/dentists/" icon="arrow">Meet our dentists</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* the cover's sky-blue field; navy text reads clearly on it */
+  .about { background: var(--brand); color: var(--ink); }
+  .about__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); align-items: center; }
+
+  .about__photo { grid-column: 1 / span 6; margin: 0; }
+  .about__frame { position: relative; isolation: isolate; border-radius: var(--radius-xl); }
+  .about__clip { border-radius: var(--radius-xl); box-shadow: var(--shadow-panel); }
+  .about__photo :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .about__stack { position: absolute; inset: 14px -14px -14px 14px; background: var(--panel); border-radius: var(--radius-xl); transform: rotate(1.4deg); z-index: -1; }
+  .about__photo figcaption { margin-top: var(--space-6); font-size: var(--text-sm); font-weight: 500; color: var(--ink); }
+
+  .about__text { grid-column: 8 / span 5; display: grid; gap: var(--space-4); }
+  .about__text h2 { font-size: var(--text-xl); font-weight: 600; }
+  blockquote { margin: var(--space-2) 0 0; }
+  blockquote p { font: italic 700 var(--text-lg)/1.3 Georgia, 'Times New Roman', serif; color: var(--ink); max-width: 24ch; }
+  .smile { width: 200px; height: 40px; margin-bottom: var(--space-2); }
+  .smile path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .about__text > p { color: var(--ink); max-width: 52ch; }
+  .about__actions { margin-top: var(--space-3); }
+
+  @media (max-width: 1080px) {
+    .about__grid { grid-template-columns: 1fr; row-gap: var(--space-8); }
+    .about__photo, .about__text { grid-column: 1; }
+  }
+  @media (max-width: 640px) {
+    .about__frame, .about__clip { border-radius: var(--radius-lg); }
+    .about__stack { inset: 10px -6px -10px 10px; border-radius: var(--radius-lg); }
+    .about__actions :global(.btn) { width: 100%; }
+  }
+</style>

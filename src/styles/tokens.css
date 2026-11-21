@@ -1,0 +1,64 @@
+/* Design tokens: the one place colours, type, spacing, radii and motion are defined.
+   Palette taken from the clinic's own brand: the deep royal navy ring of the BDC badge, its gold
+   lettering, and the pale sky-blue facets of the "Amazing Smiles" Facebook cover. */
+:root {
+  /* colour */
+  --ground: #eef5fc;        /* page background: the palest facet of the cover */
+  --ground-alt: #dcebf8;    /* a step deeper, for chips and quiet fills */
+  --line: #c3daef;          /* hairlines on light grounds */
+  --brand: #8ec5ea;         /* the cover's sky blue: big fields, tilted stack cards, pill rings */
+  --brand-deep: #2453a6;    /* royal blue dark enough for text and icons on white */
+  --brand-tint: #d6e9f8;
+  --ink: #1a2366;           /* the badge's deep navy: headlines and body text */
+  --ink-soft: #46527f;      /* secondary text */
+  --sun: #e6c25f;           /* the badge's gold, reserved for the Book Now pill */
+  --sun-deep: #d4a93c;
+  --panel: #ffffff;         /* cards and panels */
+  --navy-band: #1a2366;     /* deep navy fields (booking card, footer band) */
+  --on-navy-soft: #c9d2f0;  /* secondary text on navy */
+  --shadow-tint: 26, 35, 102;  /* navy, as r, g, b for shadows */
+
+  /* type */
+  --font-display: 'Poppins', 'Avenir Next', system-ui, sans-serif;
+  --font-text: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --text-xs: 0.8125rem;    /* 13 */
+  --text-sm: 0.875rem;     /* 14 */
+  --text-nav: 0.9375rem;   /* 15 */
+  --text-base: 1rem;       /* 16 */
+  --text-md: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);   /* 17-19 */
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);         /* 20-24 */
+  --text-xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);       /* 28-44 */
+  --text-hero: clamp(2rem, 1.2rem + 2.9vw, 3.5rem);          /* 32-56 */
+
+  /* space */
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --section-y: clamp(72px, 9vw, 128px);
+  --gutter: clamp(18px, 4.4vw, 64px);
+  --content: 1312px;
+
+  /* shape */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 40px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 0 rgba(var(--shadow-tint), 0.05), 0 24px 40px -24px rgba(var(--shadow-tint), 0.45);
+  --shadow-panel: 0 30px 60px -40px rgba(var(--shadow-tint), 0.5);
+  --shadow-card: 0 1px 2px rgba(var(--shadow-tint), 0.06), 0 18px 36px -22px rgba(var(--shadow-tint), 0.35);
+  --shadow-lift: 0 2px 4px rgba(var(--shadow-tint), 0.06), 0 28px 48px -24px rgba(var(--shadow-tint), 0.45);
+  --shadow-bar: 0 1px 0 rgba(var(--shadow-tint), 0.06), 0 12px 30px -22px rgba(var(--shadow-tint), 0.4);
+
+  /* motion: slow, heavy, settling. Nothing overshoots: no spring or bounce curves. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-heavy: cubic-bezier(0.25, 0.75, 0.2, 1);
+  --dur-reveal: 1100ms;
+  --dur-hover: 600ms;
+  --stagger: 110ms;
+  --lift: -6px;
+}

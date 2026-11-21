@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/sections/Header.astro';
+import Services from '../components/sections/Services.astro';
+import Coverage from '../components/sections/Coverage.astro';
+import Location from '../components/sections/Location.astro';
+import Footer from '../components/sections/Footer.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import ChatWidget from '../components/ui/ChatWidget.astro';
+import surgery from '../assets/images/clinic/treatment-in-progress.jpg';
+import { site } from '../data/site';
+---
+<BaseLayout
+  title={`Dental Services in Angeles City | ${site.name}`}
+  description={`Implants, braces, root canal, crowns and bridges, veneers, Zoom whitening, dentures and oral surgery at ${site.name}, Balibago, Angeles City. HMO cards accepted.`}
+>
+  <div id="top">
+    <Header />
+    <main id="main">
+      <PageHero
+        eyebrow="Services"
+        title="World-class, advanced dentistry for any mouth, at any age"
+        lead="Convenient and affordable dentistry in a friendly, comfortable clinic: from cleanings and fillings to implants, braces and full smile makeovers."
+        image={surgery}
+        alt="Dr. Alfie Bonifacio and an assistant in a hair cap treating a patient"
+        position="50% 35%"
+      />
+      <Services />
+      <Coverage />
+      <Location />
+    </main>
+    <Footer />
+  </div>
+  <ChatWidget />
+</BaseLayout>

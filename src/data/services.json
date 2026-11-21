@@ -1,0 +1,107 @@
+{
+  "categories": [
+    {
+      "id": "general",
+      "name": "General & Preventive",
+      "icon": "search",
+      "summary": "Everyday care that keeps teeth healthy, for any mouth at any age."
+    },
+    {
+      "id": "restorative",
+      "name": "Restorative",
+      "icon": "shield",
+      "summary": "Repair teeth that are decayed, infected, cracked or worn."
+    },
+    {
+      "id": "surgery",
+      "name": "Oral Surgery",
+      "icon": "extract",
+      "summary": "Extractions and surgical care, done by a visiting oral surgeon."
+    },
+    {
+      "id": "orthodontics",
+      "name": "Orthodontics",
+      "icon": "align",
+      "summary": "Straighten crooked or crowded teeth with affordable braces."
+    },
+    {
+      "id": "replacing",
+      "name": "Replacing Teeth",
+      "icon": "replace",
+      "summary": "Natural-looking replacements for one, several or all missing teeth."
+    },
+    {
+      "id": "cosmetic",
+      "name": "Cosmetic Dentistry",
+      "icon": "sun",
+      "summary": "Change the shape, colour, size and alignment of your smile."
+    }
+  ],
+  "services": [
+    {
+      "name": "Check-up & consultation",
+      "category": "general",
+      "description": "A full look at your teeth and gums, and a clear plan for what, if anything, needs doing."
+    },
+    {
+      "name": "Cleaning, scaling & polishing",
+      "category": "general",
+      "description": "Plaque and tartar lifted away, and stains removed with Prophy-Jet power stain removal."
+    },
+    {
+      "name": "Sealants, fluoride & mouth guards",
+      "category": "general",
+      "description": "Pit and fissure sealants and fluoride to protect teeth, and mouth guards for sport."
+    },
+    {
+      "name": "Fillings, inlays & onlays",
+      "category": "restorative",
+      "description": "Cavities sealed with tooth-coloured composite. Old amalgam (silver) fillings replaced."
+    },
+    {
+      "name": "Root canal treatment",
+      "category": "restorative",
+      "description": "The infected nerve removed, and the canals cleaned with rotary files and apex locators, then sealed."
+    },
+    {
+      "name": "Crowns & bridges",
+      "category": "restorative",
+      "description": "Caps that protect weak teeth, and bridges that span a gap, made in our own dental lab."
+    },
+    {
+      "name": "Tooth extraction",
+      "category": "surgery",
+      "description": "Gentle removal of a tooth that is too damaged or decayed to save."
+    },
+    {
+      "name": "Wisdom tooth removal",
+      "category": "surgery",
+      "description": "Surgical removal of impacted or aching wisdom teeth."
+    },
+    {
+      "name": "Braces",
+      "category": "orthodontics",
+      "description": "Brackets and wires that move crooked teeth into line, followed by retainers to hold them there."
+    },
+    {
+      "name": "Dental implants",
+      "category": "replacing",
+      "description": "A natural-looking, fixed replacement for a missing tooth, anchored in the jaw like a root."
+    },
+    {
+      "name": "Dentures & removable plates",
+      "category": "replacing",
+      "description": "Full or partial dentures, rigid or flexible, made to fit your mouth."
+    },
+    {
+      "name": "Porcelain veneers",
+      "category": "cosmetic",
+      "description": "Thin porcelain shells that fix cracked, crooked or stained front teeth."
+    },
+    {
+      "name": "Teeth whitening",
+      "category": "cosmetic",
+      "description": "In-clinic Zoom whitening that lifts stains for a brighter shade of your own teeth."
+    }
+  ]
+}

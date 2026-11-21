@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/sections/Header.astro';
+import Dentists from '../components/sections/Dentists.astro';
+import Location from '../components/sections/Location.astro';
+import Footer from '../components/sections/Footer.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import ChatWidget from '../components/ui/ChatWidget.astro';
+import doctors from '../assets/images/doctors/doctors-together.jpg';
+import { site } from '../data/site';
+---
+<BaseLayout
+  title={`Our Dentists: Dr. Alfie & Dr. Michelle Bonifacio | ${site.name}`}
+  description="Meet Dr. Joseph Alfie Bonifacio (implants, orthodontics, oral surgery) and Dr. Michelle Bonifacio (cosmetic, restorative, endodontics) of Bonifacio Dental Center, Angeles City."
+>
+  <div id="top">
+    <Header />
+    <main id="main">
+      <PageHero
+        eyebrow="Our dentists"
+        title="Meet Dr. Alfie & Dr. Michelle Bonifacio"
+        lead={`The dentists behind ${site.name}. Both have practised in Angeles City since ${site.since}, and both are visiting consultants at Angeles University Foundation Hospital.`}
+        image={doctors}
+        alt="Dr. Michelle and Dr. Alfie Bonifacio in white coats, in front of their framed certificates"
+        position="50% 25%"
+      />
+      <Dentists />
+      <Location />
+    </main>
+    <Footer />
+  </div>
+  <ChatWidget />
+</BaseLayout>

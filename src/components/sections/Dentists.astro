@@ -1,0 +1,160 @@
+---
+// Dentists page: the two dentist profiles, the clinic's accreditations, and a strip of clinic photos.
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { dentists, accreditations } from '../../data/clinic';
+import lobby from '../../assets/images/clinic/lobby.jpg';
+import surgery from '../../assets/images/clinic/treatment-in-progress.jpg';
+import withPatient from '../../assets/images/team/doctors-with-patient.jpg';
+
+const clinicPhotos = [
+  { src: lobby, alt: 'The reception desk and waiting area of Bonifacio Dental Center', caption: 'Our redesigned lobby' },
+  { src: surgery, alt: 'Dr. Alfie Bonifacio and an assistant treating a patient', caption: 'Treatment in progress' },
+  { src: withPatient, alt: 'Dr. Michelle and Dr. Alfie Bonifacio with a guest in the treatment room', caption: 'Our treatment room' },
+];
+---
+<section class="docs section" id="dentists" aria-labelledby="docs-title">
+  <div class="container">
+    <SectionHeading
+      id="docs-title"
+      title="Two dentists, more than 50 years of combined practice"
+      intro="Dr. Alfie and Dr. Michelle Bonifacio trained at the University of the East and have kept training ever since, in Korea, Italy, the USA and with the world's leading implant makers."
+    />
+
+    <div class="docs__list">
+      {dentists.map((d, i) => (
+        <article class:list={['doc', { 'doc--flip': i % 2 === 1 }]} id={d.id} aria-labelledby={`${d.id}-name`} data-reveal>
+          <div class="doc__card">
+            <div class="doc__photo">
+              <Image src={d.photo} alt={`Portrait of ${d.short}`} widths={[200]} sizes="200px" format="webp" loading="lazy" />
+            </div>
+            <div class="doc__head">
+              <p class="doc__title">{d.title}</p>
+              <h3 id={`${d.id}-name`}>{d.name}</h3>
+              <ul class="doc__focus">{d.focus.map((f) => <li>{f}</li>)}</ul>
+            </div>
+          </div>
+
+          <div class="doc__body">
+            <ul class="doc__roles">
+              {d.roles.map((r) => <li><Icon name="check" /><span>{r}</span></li>)}
+            </ul>
+            <div class="doc__cols">
+              <div>
+                <h4>Education & training</h4>
+                <ol class="doc__edu">
+                  {d.education.map((e) => <li><b>{e.year}</b><span>{e.text}</span></li>)}
+                </ol>
+              </div>
+              <div>
+                <h4>Member of</h4>
+                <ul class="doc__mem">{d.memberships.map((m) => <li>{m}</li>)}</ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="accr" data-reveal>
+      <h3>Accreditations & affiliations</h3>
+      <ul class="accr__list" data-stagger>
+        {accreditations.map((a) => (
+          <li data-reveal><b>{a.short}</b><span>{a.name}</span></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="inside">
+      <h3 data-reveal>Inside the clinic</h3>
+      <div class="inside__grid" data-stagger>
+        {clinicPhotos.map((p) => (
+          <figure data-reveal>
+            <div class="inside__clip zoom lift">
+              <Image src={p.src} alt={p.alt} widths={[400, Math.min(p.src.width, 800)]} sizes="(max-width: 640px) 100vw, 33vw" format="webp" loading="lazy" />
+            </div>
+            <figcaption>{p.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .docs { background: linear-gradient(to bottom, var(--ground) 0, var(--panel) clamp(140px, 16vw, 260px), var(--panel) calc(100% - clamp(140px, 16vw, 260px)), var(--ground) 100%); }
+  .docs__list { display: grid; gap: var(--space-6); }
+
+  .doc {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6);
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-xl);
+    padding: clamp(20px, 3vw, 36px); box-shadow: var(--shadow-card);
+  }
+  .doc__card {
+    background: var(--navy-band); color: var(--panel); border-radius: var(--radius-lg);
+    padding: clamp(24px, 3vw, 36px); display: grid; gap: var(--space-5); align-content: start;
+  }
+  .doc__photo {
+    width: 168px; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+    box-shadow: 0 0 0 4px var(--sun), 0 0 0 10px rgba(255, 255, 255, 0.12);
+    background: var(--panel);
+  }
+  .doc__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .doc__title { font: 500 var(--text-sm)/1.3 var(--font-display); color: var(--sun); }
+  .doc__head h3 { margin-top: 6px; font-size: var(--text-lg); }
+  .doc__focus { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+  .doc__focus li {
+    font: 500 var(--text-xs)/1 var(--font-display); padding: 7px 12px; border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+
+  .doc__body { display: grid; gap: var(--space-6); align-content: start; padding-block: var(--space-2); }
+  .doc__roles { display: grid; gap: var(--space-3); }
+  .doc__roles li { display: grid; grid-template-columns: 22px 1fr; gap: var(--space-3); font-weight: 500; }
+  .doc__roles :global(svg) { width: 22px; height: 22px; color: var(--brand-deep); margin-top: 1px; }
+  .doc__cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+  .doc h4 { font-size: var(--text-base); margin-bottom: var(--space-3); }
+  .doc__edu { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .doc__edu li { display: grid; grid-template-columns: 64px 1fr; gap: var(--space-3); font-size: var(--text-sm); color: var(--ink-soft); }
+  .doc__edu b { font: 600 var(--text-sm)/1.5 var(--font-display); color: var(--brand-deep); font-variant-numeric: tabular-nums; }
+  .doc__mem { display: grid; gap: var(--space-2); font-size: var(--text-sm); color: var(--ink-soft); }
+  .doc__mem li { padding-left: 14px; position: relative; }
+  .doc__mem li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+
+  .doc--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .doc--flip .doc__card { order: 2; }
+
+  .accr { margin-top: var(--space-8); }
+  .accr h3, .inside h3 { font-size: var(--text-lg); margin-bottom: var(--space-5); }
+  .accr__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .accr__list li {
+    display: grid; grid-template-columns: 64px 1fr; gap: var(--space-3); align-items: center;
+    background: var(--ground); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px;
+  }
+  .accr__list b {
+    display: grid; place-items: center; height: 40px; border-radius: var(--radius-sm);
+    background: var(--panel); box-shadow: inset 0 0 0 1px var(--line);
+    font: 700 var(--text-sm)/1 var(--font-display); color: var(--brand-deep);
+  }
+  .accr__list span { font-size: var(--text-sm); line-height: 1.4; }
+
+  .inside { margin-top: var(--space-8); }
+  .inside__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .inside figure { margin: 0; }
+  .inside__clip { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .inside__clip :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .inside figcaption { margin-top: var(--space-3); font-size: var(--text-sm); font-weight: 500; color: var(--ink-soft); }
+
+  @media (max-width: 1080px) {
+    .doc, .doc--flip { grid-template-columns: 1fr; }
+    .doc--flip .doc__card { order: 0; }
+    .accr__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .doc { border-radius: var(--radius-lg); }
+    .doc__cols { grid-template-columns: 1fr; }
+    .doc__photo { width: 132px; }
+    .accr__list, .inside__grid { grid-template-columns: 1fr; }
+  }
+</style>
